@@ -1,0 +1,14 @@
+﻿<?php
+// db.php
+$host = "localhost";
+$user = "root";
+$pw = "";
+$dbname = "memberdb";
+
+$conn = mysqli_connect($host, $user, $pw, $dbname);
+
+if (!$conn) {
+    die("DB 연결 실패: " . mysqli_connect_error());
+}
+mysqli_set_charset($conn, "utf8mb4");
+?>

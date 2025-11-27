@@ -1,0 +1,42 @@
+﻿<?php
+session_start();
+require 'db.php';
+
+if (!isset($_SESSION['admin_id'])) {
+    header('Location: admin_login.php');
+    exit;
+}
+
+$id = (int)$_GET['id'];
+$sql = "SELECT * FROM members WHERE id = ?";
+$stmt = mysqli_prepare($conn, $sql);
+mysqli_stmt_bind_param($stmt, "i", $id);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$member = mysqli_fetch_assoc($result);
+mysqli_stmt_close($stmt);
+
+if (!$member) {
+    echo "회원 정보를 찾을 수 없습니다.";
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>회원 상세보기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>회원 상세보기</h1>
+    <p><strong>ID:</strong> <?=htmlspecialchars($member['id'])?></p>
+    <p><strong>이름:</strong> <?=htmlspecialchars($member['username'])?></p>
+    <p><strong>아이디:</strong> <?=htmlspecialchars($member['userid'])?></p>
+    <p><strong>이메일:</strong> <?=htmlspecialchars($member['email'])?></p>
+    <p><strong>가입일:</strong> <?=htmlspecialchars($member['regdate'])?></p>
+    <a href="admin_members.php"><button class="secondary">목록으로 돌아가기</button></a>
+</div>
+</body>
+</html>

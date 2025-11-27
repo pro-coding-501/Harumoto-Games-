@@ -1,0 +1,643 @@
+﻿/* ------------------------------
+    CSS 변수 정의 (유지보수성 향상)
+--------------------------------*/
+:root {
+    --color-dark-bg: #111;
+    --color-dark-surface: #1a1a1a;
+    --color-card-bg: #1d1d1d;
+    --color-primary: #ff2d55;     /* Hot Pink/Red */
+    --color-secondary: #ffcc00;   /* Yellow/Accent */
+    --color-text-light: #fff;
+    --color-text-sub: #ccc;
+    --color-border-dark: #333;
+    --color-border-medium: #666;
+    /* 픽셀 폰트 변수: 영문(Press Start 2P) + 한글 대체 폰트 명시 */
+    --font-pixel: 'Press Start 2P', 'Malgun Gothic', 'Nanum Gothic', 'Segoe UI', Arial, sans-serif;
+    --font-default: sans-serif;
+}
+
+/* ------------------------------
+    기본 스타일 세팅 (변수 적용)
+--------------------------------*/
+* {
+    box-sizing: border-box;
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* 변수 적용 */
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-light);
+    font-family: var(--font-default); 
+}
+
+/* ⬇️⬇️⬇️ 픽셀 폰트 적용 범위 (변수 사용으로 간결화) ⬇️⬇️⬇️ */
+.logo-text,
+.nav a,
+.primary, .secondary,
+.news-header,
+.news-title-link
+{
+    /* 변수 적용: 영문은 픽셀 폰트, 한글은 시스템 폰트 사용 */
+    font-family: var(--font-pixel);
+}
+/* ⬆️⬆️⬆️ 픽셀 폰트 적용 범위 끝 ⬆️⬆️⬆️ */
+
+a {
+    text-decoration: none;
+    color: var(--color-text-light);
+}
+
+/* ------------------------------
+    레이아웃 (컨테이너/버튼 등)
+--------------------------------*/
+
+.container {
+    max-width: 1200px;
+    width: 90%; 
+    margin: 0 auto; 
+    padding: 20px 0; 
+}
+
+/* ------------------------------
+    버튼 공통 스타일 (변수 적용)
+--------------------------------*/
+
+.primary {
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.primary:hover {
+    background: #e0254c;
+}
+
+.secondary {
+    background: #444;
+    color: var(--color-text-sub);
+    border: 1px solid var(--color-border-medium);
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.secondary:hover {
+    background: #555;
+    color: var(--color-text-light);
+}
+
+/* ------------------------------
+    헤더 (상단 메뉴판) (변수 적용)
+--------------------------------*/
+.header {
+    width: 100%;
+    background: var(--color-dark-surface);
+    border-bottom: 4px solid var(--color-primary);
+    padding: 12px 28px;
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* ------------------------------
+    로고 (이미지 + 텍스트)
+--------------------------------*/
+.logo-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex; 
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    height: 60px; 
+}
+
+.logo-text {
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--color-text-light); 
+}
+
+
+/* ------------------------------
+    메뉴항목 (.nav) 조정
+--------------------------------*/
+.nav {
+    display: flex;
+    align-items: center;
+    flex: 1; 
+    margin-left: 80px; 
+    justify-content: space-between;
+}
+
+
+/* ------------------------------
+    메뉴 항목 (.nav a) 스타일
+--------------------------------*/
+.nav a {
+    color: var(--color-text-sub); 
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 6px 15px; 
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-bottom 0.3s;
+    white-space: nowrap; 
+}
+
+.nav a:hover {
+    color: var(--color-secondary);
+    border-bottom: 2px solid var(--color-secondary);
+}
+
+/* ------------------------------
+    HERO(메인 비주얼)
+--------------------------------*/
+.hero {
+    width: 100%;
+    height: 500px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 70px 20px 70px;
+    box-sizing: border-box;
+    /* 변수 적용 */
+    background: linear-gradient(90deg, var(--color-dark-bg) 0%, #222 100%);
+}
+
+.hero-text {
+    max-width: 50%;
+}
+
+.hero-text h1 {
+    font-size: 42px;
+    margin-bottom: 16px;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    display: inline-block;
+    line-height: 1;
+    position: relative;
+    color: var(--color-text-light);
+}
+
+/* 커서 (변수 적용) */
+.hero-text h1::after {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 1em;
+    margin-left: 8px;
+    background: var(--color-secondary);
+    vertical-align: middle;
+    opacity: 1;
+    animation: blink 0.7s steps(1) infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+
+.hero-text p {
+    font-size: 14px;
+    color: #ddd;
+    margin-bottom: 26px;
+}
+
+.hero-btn {
+    padding: 14px 22px;
+    /* 변수 적용 */
+    background: var(--color-primary);
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+.hero-img img {
+    width: 420px;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+/* ------------------------------
+    타이핑 효과 Keyframes (CSS-Only)
+--------------------------------*/
+
+/* 커서 깜빡임 */
+@keyframes cursor {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.hero-text h1 {
+    overflow: hidden;
+}
+/* ------------------------------
+    홈 그리드 (3개 아이콘 영역)
+--------------------------------*/
+.home-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 60px 0;
+    align-items: stretch;
+}
+
+/* [추가] 그리드 아이템 링크 스타일 */
+.grid-item-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex; 
+}
+
+.grid-item {
+    /* 변수 적용 */
+    background: var(--color-card-bg);
+    padding: 25px;
+    width: 260px;
+    text-align: center;
+    border-radius: 10px;
+    border: 2px solid var(--color-border-dark);
+    transition: 0.2s;
+    flex-grow: 1;
+}
+
+.grid-item:hover {
+    transform: translateY(-6px);
+    /* 변수 적용 */
+    border-color: var(--color-secondary);
+}
+
+.grid-item img {
+    width: 80px;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.grid-item h3 {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.grid-item p {
+    font-size: 12px;
+    color: var(--color-text-sub);
+}
+
+/* ------------------------------
+    FOOTER
+--------------------------------*/
+.footer {
+    padding: 18px;
+    background: #000;
+    text-align: center;
+    font-size: 12px;
+    border-top: 2px solid var(--color-border-dark);
+}
+
+/* ------------------------------
+    제품 products
+--------------------------------*/
+.product-list {
+    padding: 40px;
+    text-align: center;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 30px;
+    margin-top: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.product-card {
+    /* 변수 적용 */
+    background: var(--color-card-bg);
+    border: 2px solid var(--color-border-dark);
+    border-radius: 10px;
+    padding: 20px;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-card:hover {
+    /* 변수 적용 */
+    border-color: var(--color-primary);
+    transform: translateY(-5px);
+}
+
+/* 🔽 이미지 폭주 방지 🔽 */
+.product-card img {
+    width: 100%; 
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    image-rendering: pixelated; 
+}
+
+.product-card h3 {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.product-card button {
+    margin-top: auto; 
+    background: #444;
+    color: var(--color-text-light);
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.product-card button:hover {
+    /* 변수 적용 */
+    background: var(--color-primary);
+}
+
+/* ------------------------------
+    플로팅 게임 버튼 (Floating Arcade Button) (변수 적용)
+--------------------------------*/
+.floating-game-btn {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    text-decoration: none;
+    padding: 15px 20px;
+    border-radius: 50px;
+    border: 4px solid var(--color-text-light);
+    box-shadow: 0 6px 0 #9e002a, 0 10px 20px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 9999;
+    transition: transform 0.1s;
+    animation: floatBounce 2s infinite ease-in-out;
+}
+
+.floating-game-btn .btn-icon { font-size: 24px; }
+.floating-game-btn .btn-text { font-weight: bold; font-size: 12px; font-family: var(--font-default); } 
+
+.floating-game-btn:hover {
+    background-color: var(--color-secondary);
+    border-color: #1c1c1c;
+    color: #1c1c1c;
+    animation: none;
+    transform: scale(1.1) rotate(-3deg);
+}
+
+.floating-game-btn:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #b38f00;
+}
+
+@keyframes floatBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ======================================= */
+/* 뉴스 목록 (news_list.php) 전용 스타일 */
+/* ======================================= */
+/* !!! 충돌 방지를 위해 !important 사용 !!! */
+
+.container {
+    max-width: 1200px;
+    width: 90% !important; 
+    margin: 40px auto !important; 
+    padding: 20px 0 !important; 
+}
+
+.news-header {
+    /* 변수 적용 */
+    color: var(--color-secondary);
+    font-size: clamp(16px, 3vw, 24px);
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 3px dashed var(--color-primary);
+    text-align: center;
+}
+
+/* 썸네일 추가를 위한 레이아웃 조정 */
+.news-item {
+    /* 변수 적용 */
+    background: var(--color-dark-surface);
+    border: 2px solid var(--color-border-dark);
+    border-radius: 4px;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    display: flex !important; 
+    align-items: center; 
+    transition: 0.2s;
+    image-rendering: pixelated;
+}
+
+.news-item:hover {
+    /* 변수 적용 */
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+/* 썸네일 이미지 스타일 (크기 제어) */
+.news-thumbnail {
+    width: 80px !important; 
+    height: 80px !important; 
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid var(--color-primary);
+    margin-right: 15px;
+}
+
+.news-thumbnail img {
+    width: 100% !important; 
+    height: 100% !important; 
+    object-fit: cover !important; 
+    display: block;
+}
+
+/* 제목과 메타 정보를 담는 컨테이너 */
+.news-content-wrapper {
+    display: flex !important;
+    flex-grow: 1;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 0;
+}
+
+.news-title-link {
+    color: var(--color-text-light);
+    font-size: clamp(10px, 2vw, 14px);
+    text-decoration: none;
+    transition: color 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
+    flex-grow: 1;
+}
+
+.news-title-link:hover {
+    color: var(--color-primary);
+}
+
+.news-meta {
+    font-size: 10px;
+    color: var(--color-text-sub);
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.meta-author {
+    color: var(--color-secondary);
+    margin-right: 15px;
+}
+
+/* ------------------------------
+    반응형 디자인 (모바일 최적화)
+--------------------------------*/
+
+/* 1. 태블릿/모바일 (900px 이하) - 헤더 및 내비게이션 구조 변경 */
+@media (max-width: 900px) {
+    .header {
+        /* 가로 배치 대신 세로로 쌓이도록 변경 */
+        flex-direction: column; 
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+    
+    .nav {
+        /* .nav의 flex: 1과 margin-left: 80px 제거 */
+        flex-direction: column;
+        align-items: flex-start;
+        margin-left: 0;
+        margin-top: 15px;
+        width: 100%;
+        gap: 10px;
+    }
+
+    /* .nav 내부의 링크 그룹들 (예: 메인 메뉴, 로그인 버튼)도 세로로 정렬되도록 가정 */
+    .nav > div {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 5px;
+    }
+    
+    .nav a {
+        padding: 5px 0; /* 세로 간격 확보 */
+    }
+}
+
+/* 2. 작은 화면 (768px 이하) - HERO 및 GRID 섹션 구조 변경 */
+@media (max-width: 768px) {
+    
+    /* HERO 섹션: 가로 배치에서 세로 배치로 변경 */
+    .hero {
+        flex-direction: column;
+        height: auto;
+        padding: 40px 20px;
+        text-align: center; /* 전체 텍스트 중앙 정렬 */
+    }
+    .hero-text {
+        max-width: 100%;
+        margin-bottom: 30px;
+    }
+    .hero-text h1 {
+        font-size: 32px;
+        white-space: normal; /* 긴 제목이 넘치지 않도록 줄바꿈 허용 */
+    }
+    
+    /* 버튼 중앙 정렬 (HTML 구조에 따라 다를 수 있지만, 인라인 요소는 부모에 text-align으로 제어) */
+    .hero-text > .primary {
+        margin-top: 10px;
+    }
+
+    .hero-img img {
+        width: 300px;
+    }
+
+    /* 홈 그리드: 가로 배치에서 세로 배치로 변경 */
+    .home-grid {
+        flex-direction: column;
+        gap: 20px;
+        padding: 40px 20px;
+    }
+    .grid-item {
+        width: 100%; /* 전체 너비 사용 */
+    }
+    
+    /* 플로팅 버튼 조정 */
+    .floating-game-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 16px;
+    }
+    .floating-game-btn .btn-icon { display: none; } /* 아이콘 숨기고 텍스트만 표시 */
+}
+
+
+/* 3. 뉴스 목록 모바일 대응 (600px 이하 - 기존 코드 유지) */
+@media (max-width: 600px) {
+    .meta-author {
+        display: none !important;
+    }
+    .news-thumbnail {
+        width: 60px !important;
+        height: 40px !important;
+        margin-right: 10px !important;
+    }
+    .news-title-link {
+        max-width: 100%;
+    }
+}
+
+.no-posts {
+    color: var(--color-text-sub);
+    text-align: center;
+    padding: 50px 0;
+    font-size: 14px;
+}
+
+/* 4. 아주 작은 화면 (500px 이하) - 제품 그리드 최소 너비 조정 */
+@media (max-width: 500px) {
+    .product-grid {
+        /* 카드 최소 너비를 줄여서 두 개씩 배치될 확률을 높입니다. */
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}

@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>회원가입 - Member System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>회원가입</h1>
+    <p class="lead">빠르게 가입하고 서비스를 이용하세요.</p>
+
+    <form action="register_ok.php" method="post">
+        <label>이름</label>
+        <input type="text" name="username" required>
+
+        <label>아이디 (로그인 시 사용)</label>
+        <input type="text" name="userid" required>
+
+        <label>비밀번호</label>
+        <input type="password" name="userpw" required minlength="6">
+
+        <label>이메일</label>
+        <input type="email" name="email">
+
+        <button type="submit" class="primary">회원가입</button>
+    </form>
+
+    <div class="footer-links">
+        <p class="small">이미 계정이 있으신가요?</p>
+        <a href="index.php"><button class="secondary">로그인으로 돌아가기</button></a>
+    </div>
+</div>
+</body>
+</html>

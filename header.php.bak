@@ -1,0 +1,222 @@
+﻿<?php
+/**
+ * header.php
+ * HARUMOTO GAMES 프로젝트: 공통 HTML 시작, 내비게이션, 장바구니/로그인 버튼 및 JS 로직
+ * (장바구니 모달이 중앙에 올바르게 표시되도록 수정된 버전입니다.)
+ */
+?>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harumoto Games Store</title>
+    <!-- Tailwind CSS CDN 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 기본 다크 테마 설정 */
+        body { font-family: 'Inter', sans-serif; background-color: #111827; }
+        .game-header { background-color: #1F2937; border-bottom: 2px solid #4F46E5; }
+        .cart-icon { color: #4F46E5; }
+        .cart-badge { background-color: #EF4444; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 내비게이션 바 -->
+    <header class="game-header shadow-lg">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            
+            <!-- 로고/홈 -->
+            <a href="products.php" class="text-3xl font-extrabold text-white tracking-wider">
+                HARUMOTO <span class="text-indigo-500">GAMES</span>
+            </a>
+            
+            <!-- 유틸리티 영역: 장바구니 & 로그인 -->
+            <div class="flex items-center space-x-4">
+                
+                <!-- 장바구니 버튼 -->
+                <button id="cartButton" class="relative p-2 rounded-full hover:bg-gray-700 transition duration-150">
+                    <!-- Cart Icon (SVG) -->
+                    <svg class="w-6 h-6 cart-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cartCount" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 rounded-full cart-badge">0</span>
+                </button>
+
+                <!-- 로그인 버튼 -->
+                <a href="#" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200">
+                    로그인
+                </a>
+            </div>
+            
+        </div>
+    </header>
+
+    <!-- 장바구니 Modal (화면 중앙에 표시) -->
+    <div id="cartModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-gray-900 bg-opacity-75">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-gray-800 rounded-xl shadow-2xl w-full max-w-lg p-6 transform transition-all">
+                <div class="flex justify-between items-center border-b border-gray-700 pb-3 mb-4">
+                    <h3 class="text-2xl font-bold text-white">장바구니</h3>
+                    <button onclick="closeCartModal()" class="text-gray-400 hover:text-white">&times;</button>
+                </div>
+                <div id="cartItemsContainer" class="max-h-80 overflow-y-auto space-y-4">
+                    <p id="emptyCartMessage" class="text-gray-500 text-center">장바구니가 비어 있습니다.</p>
+                </div>
+                <div id="cartSummary" class="mt-6 pt-4 border-t border-gray-700">
+                    <div class="flex justify-between text-lg font-semibold text-white mb-4">
+                        <span>총 금액:</span>
+                        <span id="cartTotal">₩0</span>
+                    </div>
+                    <!-- 구매 시뮬레이션 버튼 -->
+                    <button onclick="simulateCheckout()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition duration-200 shadow-lg disabled:opacity-50">
+                        구매하기 (시뮬레이션)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Cart Logic (localStorage 사용) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartUI();
+            document.getElementById('cartButton').addEventListener('click', openCartModal);
+        });
+
+        const cartModal = document.getElementById('cartModal');
+
+        function getCart() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('harumotoCart')) || {};
+                return cart;
+            } catch (e) {
+                console.error("장바구니 데이터 파싱 실패:", e);
+                return {};
+            }
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('harumotoCart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const cart = getCart();
+            const keys = Object.keys(cart);
+            const cartCount = keys.reduce((total, id) => total + cart[id].quantity, 0);
+            
+            // 1. 헤더 뱃지 업데이트
+            document.getElementById('cartCount').textContent = cartCount;
+
+            // 2. 모달 내용 및 총 합계 업데이트
+            const container = document.getElementById('cartItemsContainer');
+            const summary = document.getElementById('cartTotal');
+            const emptyMessage = document.getElementById('emptyCartMessage');
+            
+            container.innerHTML = '';
+            let total = 0;
+
+            if (keys.length === 0) {
+                emptyMessage.style.display = 'block';
+            } else {
+                emptyMessage.style.display = 'none';
+                
+                keys.forEach(id => {
+                    const item = cart[id];
+                    total += item.price * item.quantity;
+                    
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'flex items-center justify-between bg-gray-700 p-3 rounded-lg';
+                    itemElement.innerHTML = `
+                        <div class="flex items-center space-x-4">
+                            <span class="text-white font-semibold">${item.name}</span>
+                        </div>
+                        <div class="flex items-center space-x-4 text-white">
+                            <span class="text-sm text-gray-400">수량: ${item.quantity}</span>
+                            <span class="text-indigo-400 font-medium">₩${(item.price * item.quantity).toLocaleString()}</span>
+                            <button onclick="removeFromCart(${id})" class="text-red-500 hover:text-red-400 ml-4">&times;</button>
+                        </div>
+                    `;
+                    container.appendChild(itemElement);
+                });
+            }
+
+            // 3. 총 합계 업데이트
+            summary.textContent = `₩${total.toLocaleString()}`;
+        }
+
+        function addToCart(id, name, price, quantity = 1) {
+            const cart = getCart();
+            id = String(id);
+            quantity = Number(quantity);
+
+            if (cart[id]) {
+                cart[id].quantity += quantity;
+            } else {
+                cart[id] = { id: id, name: name, price: price, quantity: quantity };
+            }
+            
+            saveCart(cart);
+            updateCartUI();
+            
+            // 장바구니 추가 메시지 (alert 대신 커스텀 메시지 사용)
+            showTemporaryMessage(`[${name}] ${quantity}개(를) 장바구니에 담았습니다!`, 'green');
+        }
+
+        function removeFromCart(id) {
+            const cart = getCart();
+            id = String(id);
+            if (cart[id]) {
+                delete cart[id];
+                saveCart(cart);
+                updateCartUI();
+                showTemporaryMessage('장바구니에서 항목을 제거했습니다.', 'red');
+            }
+        }
+
+        function openCartModal() {
+            updateCartUI();
+            cartModal.classList.remove('hidden');
+        }
+
+        function closeCartModal() {
+            cartModal.classList.add('hidden');
+        }
+
+        function simulateCheckout() {
+            const cart = getCart();
+            if (Object.keys(cart).length === 0) {
+                 showTemporaryMessage('장바구니가 비어 구매할 수 없습니다.', 'yellow');
+                return;
+            }
+            
+            // 결제 시뮬레이션 및 장바구니 비우기
+            showTemporaryMessage('결제가 완료되었습니다! (시뮬레이션)', 'green');
+            localStorage.removeItem('harumotoCart');
+            updateCartUI();
+            
+            setTimeout(closeCartModal, 500);
+        }
+
+        // 임시 메시지 표시 함수
+        function showTemporaryMessage(message, color) {
+            let msgBox = document.getElementById('tempMessageBox');
+            if (!msgBox) {
+                msgBox = document.createElement('div');
+                msgBox.id = 'tempMessageBox';
+                msgBox.className = 'fixed top-4 right-4 z-50 p-4 rounded-lg shadow-xl text-white font-semibold transform transition-all duration-300 translate-x-full opacity-0';
+                document.body.appendChild(msgBox);
+            }
+            
+            msgBox.textContent = message;
+            msgBox.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-xl text-white font-semibold transform transition-all duration-300 opacity-100 ${color === 'green' ? 'bg-green-600' : (color === 'red' ? 'bg-red-600' : 'bg-yellow-600')} translate-x-0`;
+            
+            setTimeout(() => {
+                msgBox.classList.add('translate-x-full');
+                msgBox.classList.remove('opacity-100');
+            }, 3000); 
+        }
+        
+    </script>
+
+    <!-- 메인 콘텐츠 시작 -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
